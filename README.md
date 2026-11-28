@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eventify — front end
 
-## Getting Started
+An event management and booking platform. Organizers create and publish events with ticket tiers and manage them from a dashboard. Attendees browse, pick tickets and check out.
 
-First, run the development server:
+This is the Next.js front end. The API lives in [be-event](https://github.com/imambahy/be-event). Built as a mini project at Purwadhika (Aug – Oct 2025).
+
+![Home: event discovery with search and category filters](docs/screenshots/home.png)
+
+| Event detail and ticket selection | Organizer dashboard |
+| --- | --- |
+| ![Event detail](docs/screenshots/event-detail.png) | ![Dashboard](docs/screenshots/dashboard.png) |
+
+| Manage events | Mobile |
+| --- | --- |
+| ![Manage events](docs/screenshots/dashboard-events.png) | <img src="docs/screenshots/home-mobile.png" alt="Home on mobile" width="260" /> |
+
+> The screenshots are from a local run with sample data. The hosted demo's API is offline.
+
+## Features
+
+- **Discovery.** Search events and filter them by category, with each event on its own page.
+- **Tickets and checkout.** Pick ticket tiers and quantities, then check out with points, coupons or vouchers. Payment proof is uploaded for the organizer to confirm.
+- **Accounts.** Register as a customer or an organizer, sign in with JWT, reset your password, and edit your profile. Customers can sign up with a referral code.
+- **Organizer dashboard.**
+  - Overview stats.
+  - Create, edit, publish and delete events.
+  - Ticket types, vouchers, transactions to confirm or reject, and the attendee list.
+- **Customer area.** My tickets, transaction history and reviews.
+
+## Tech stack
+
+- **Framework:** Next.js 15 (App Router), React 19, TypeScript
+- **Data:** TanStack Query, Axios, Zustand
+- **Forms:** React Hook Form, Zod
+- **UI:** Tailwind CSS 4, Radix UI (shadcn/ui), lucide-react, react-dropzone
+
+## Run locally
+
+Start the API first (see [be-event](https://github.com/imambahy/be-event)). In development it accepts requests from `http://localhost:3000` and `http://localhost:3001`.
 
 ```bash
+npm install
+echo "NEXT_PUBLIC_API_URL=http://localhost:8000" > .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/          routes: home, events/[slug], auth, dashboard/*, payment, my-tickets, profile
+  components/   UI and feature components
+  services/     API calls
+  hooks/        TanStack Query hooks
+  contexts/     auth context
+  validations/  Zod schemas
+  lib/          Axios instance (JWT header, 401 handling)
+```

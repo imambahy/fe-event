@@ -176,13 +176,20 @@ export default function EventsPage() {
                             {event.ticketTypes?.length || 0} types
                           </div>
                           <div className="text-sm text-gray-500">
-                            Capacity: 0
+                            Capacity:{" "}
+                            {event.ticketTypes?.reduce((seats, t) => seats + t.totalSeats, 0) ?? 0}
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
-                            Active
-                          </span>
+                          {event.published ? (
+                            <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                              Published
+                            </span>
+                          ) : (
+                            <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-gray-100 text-gray-700">
+                              Draft
+                            </span>
+                          )}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                           <div className="flex items-center justify-end gap-2">
